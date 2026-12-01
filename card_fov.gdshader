@@ -34,7 +34,7 @@ uniform float rotation:hint_range(-10.0, 10.0, 0.1) = 0.0;
 
 // 全局着色器变量 在脚本中设置鼠标位置
 
-global uniform vec2 mouse_screen_pos = vec2(0.0, 0.0);
+uniform vec2 mouse_screen_pos = vec2(0.0, 0.0);
 
 uniform vec2 mouse_screen_pos_test = vec2(0.0, 0.0);
 
