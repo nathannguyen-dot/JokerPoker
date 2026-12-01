@@ -27,6 +27,16 @@ jobs:
       - name: Import Godot resources
         run: godot --headless --editor --quit
 
+      - name: Install Godot 4.3 web export templates
+        run: |
+          mkdir -p /github/home/.local/share/godot/export_templates/4.3.stable
+          curl -L --fail --retry 3 \
+            https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz \
+            -o /tmp/godot-export-templates.tpz
+          unzip -q /tmp/godot-export-templates.tpz -d /tmp/godot-export-templates
+          cp -r /tmp/godot-export-templates/templates/* \
+            /github/home/.local/share/godot/export_templates/4.3.stable/
+
       - name: Export web build
         run: godot --headless --export-release "Web" build/web/index.html
 
